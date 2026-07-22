@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Cold Call Timer",
+  "version": "1.0.0",
+  "description": "Interval timer for cold calling (Call, Prep and Dial, Break, Rounds, Sets). Opens as a persistent popup window pinned to the top-right of your screen.",
+  "action": {
+    "default_title": "Open Cold Call Timer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["system.display"]
+}

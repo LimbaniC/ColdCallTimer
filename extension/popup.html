@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cold Call Timer</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <h1>Cold Call Timer</h1>
+  </header>
+
+  <section id="setup" class="setup">
+    <div class="setting-card call-card">
+      <h2>Call</h2>
+      <div class="stepper">
+        <button class="step-btn" data-target="call" data-action="dec" aria-label="Decrease call time">&minus;</button>
+        <span class="step-value" id="callDisplay">00:30</span>
+        <button class="step-btn" data-target="call" data-action="inc" aria-label="Increase call time">+</button>
+      </div>
+    </div>
+
+    <div class="setting-card prep-card">
+      <h2>Prep and Dial</h2>
+      <div class="stepper">
+        <button class="step-btn" data-target="prep" data-action="dec" aria-label="Decrease prep and dial time">&minus;</button>
+        <span class="step-value" id="prepDisplay">00:15</span>
+        <button class="step-btn" data-target="prep" data-action="inc" aria-label="Increase prep and dial time">+</button>
+      </div>
+    </div>
+
+    <div class="setting-card rounds-card">
+      <h2>Rounds</h2>
+      <div class="stepper">
+        <button class="step-btn" data-target="rounds" data-action="dec" aria-label="Decrease rounds">&minus;</button>
+        <span class="step-value" id="roundsDisplay">8</span>
+        <button class="step-btn" data-target="rounds" data-action="inc" aria-label="Increase rounds">+</button>
+      </div>
+    </div>
+
+    <div class="setting-card break-card">
+      <h2>Break</h2>
+      <div class="stepper">
+        <button class="step-btn" data-target="break" data-action="dec" aria-label="Decrease break time">&minus;</button>
+        <span class="step-value" id="breakDisplay">01:00</span>
+        <button class="step-btn" data-target="break" data-action="inc" aria-label="Increase break time">+</button>
+      </div>
+    </div>
+
+    <div class="setting-card sets-card">
+      <h2>Sets</h2>
+      <div class="stepper">
+        <button class="step-btn" data-target="sets" data-action="dec" aria-label="Decrease sets">&minus;</button>
+        <span class="step-value" id="setsDisplay">1</span>
+        <button class="step-btn" data-target="sets" data-action="inc" aria-label="Increase sets">+</button>
+      </div>
+    </div>
+
+    <div class="summary" id="summary"></div>
+
+    <button id="startBtn" class="primary-btn">Start</button>
+  </section>
+
+  <section id="timer" class="timer hidden">
+    <div class="phase-label" id="phaseLabel">CALL</div>
+    <div class="round-label" id="roundLabel">Round 1 / 8</div>
+    <div class="calls-counter" id="callsCounter">Calls completed: 0</div>
+
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 220 220">
+        <circle class="ring-bg" id="ringBg" cx="110" cy="110" r="100"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100"></circle>
+      </svg>
+      <div class="time-display" id="timeDisplay">00:30</div>
+    </div>
+
+    <div class="controls">
+      <button id="resetBtn" class="secondary-btn">Reset</button>
+      <button id="pauseBtn" class="primary-btn">Pause</button>
+      <button id="skipBtn" class="secondary-btn">Skip</button>
+    </div>
+  </section>
+
+  <section id="done" class="done hidden">
+    <h2>Workout Complete</h2>
+    <p id="doneCallsCounter">Calls completed: 0</p>
+    <button id="restartBtn" class="primary-btn">Back to Setup</button>
+  </section>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

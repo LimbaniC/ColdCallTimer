@@ -29,6 +29,8 @@
     done: document.getElementById('done'),
     phaseLabel: document.getElementById('phaseLabel'),
     roundLabel: document.getElementById('roundLabel'),
+    callsCounter: document.getElementById('callsCounter'),
+    doneCallsCounter: document.getElementById('doneCallsCounter'),
     ringBg: document.getElementById('ringBg'),
     ringProgress: document.getElementById('ringProgress'),
     timeDisplay: document.getElementById('timeDisplay'),
@@ -55,10 +57,13 @@
     el.breakDisplay.textContent = formatTime(config.breakTime);
     el.roundsDisplay.textContent = String(config.rounds);
     el.setsDisplay.textContent = String(config.sets);
+  }
 
-    const perSet = config.rounds * config.call + (config.rounds - 1) * config.prep;
-    const totalSeconds = config.sets * perSet + (config.sets - 1) * config.breakTime;
-    el.summary.textContent = `Total time: ${formatTime(totalSeconds)}`;
+  function updateCallsCounter() {
+    const text = `Calls completed: ${callsCompleted}`;
+    el.summary.textContent = text;
+    el.callsCounter.textContent = text;
+    el.doneCallsCounter.textContent = text;
   }
 
   document.querySelectorAll('.step-btn').forEach((btn) => {
@@ -156,6 +161,7 @@
   let running = false;
   let intervalId = null;
   let lastTick = 0;
+  let callsCompleted = 0;
 
   function buildQueue() {
     const q = [];
@@ -186,6 +192,8 @@
     queue = buildQueue();
     currentIndex = 0;
     running = true;
+    callsCompleted = 0;
+    updateCallsCounter();
     loadPhase(currentIndex);
     showScreen('timer');
     el.pauseBtn.textContent = 'Pause';
@@ -252,6 +260,12 @@
   }
 
   function advancePhase() {
+    const finishedPhase = queue[currentIndex];
+    if (finishedPhase && finishedPhase.type === 'call') {
+      callsCompleted += 1;
+      updateCallsCounter();
+    }
+
     currentIndex += 1;
     if (currentIndex >= queue.length) {
       finishWorkout();
@@ -293,4 +307,5 @@
   el.restartBtn.addEventListener('click', () => showScreen('setup'));
 
   updateSetupDisplay();
+  updateCallsCounter();
 })();

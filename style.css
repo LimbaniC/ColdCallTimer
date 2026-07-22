@@ -191,6 +191,20 @@ body {
   transition: color 0.25s ease;
 }
 
+.calls-counter {
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+#doneCallsCounter {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin: -8px 0 0;
+}
+
 .ring-wrap {
   position: relative;
   width: 280px;
